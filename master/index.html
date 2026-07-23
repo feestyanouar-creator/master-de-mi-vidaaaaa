@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💌 My Letter For Chaimaa</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* Floating Hearts */
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-1;
+}
+
+.hearts span{
+position:absolute;
+bottom:-50px;
+font-size:22px;
+animation:float 10s linear infinite;
+opacity:.8;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+
+30%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+.page{
+display:none;
+width:90%;
+max-width:700px;
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,.2);
+text-align:center;
+animation:fade .8s;
+}
+
+.active{
+display:block;
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.envelope{
+font-size:120px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+
+50%{
+transform:translateY(-10px);
+}
+
+}
+
+button{
+
+margin:15px;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+font-size:18px;
+cursor:pointer;
+background:#ff4f8b;
+color:white;
+transition:.3s;
+
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#no{
+position:absolute;
+background:#555;
+}
+
+h1{
+color:#ff4f8b;
+margin-bottom:15px;
+}
+
+.letter{
+
+text-align:left;
+line-height:1.8;
+font-size:17px;
+margin:20px 0;
+
+}
+
+.kiss{
+
+padding:25px;
+margin:15px;
+background:#ffe2ee;
+border-radius:20px;
+cursor:pointer;
+transition:.3s;
+font-size:22px;
+
+}
+
+.kiss:hover{
+
+transform:scale(1.05);
+
+}
+
+.final{
+
+font-size:30px;
+
+animation:beat 1s infinite;
+
+}
+
+@keyframes beat{
+
+50%{
+transform:scale(1.15);
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+<div class="envelope">💌</div>
+
+<h1>A Letter For Mi Chaimaaaando ❤️</h1>
+
+<p>Do you want to read your letter?</p>
+
+<button onclick="next(2)">Yes ❤️</button>
+
+<button id="no">No 🙈</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="page2">
+
+<h1>My Sweetheart ❤️</h1>
+
+<div class="letter">
+
+<p>
+
+Dear sweetheart / mi mastér,
+
+<br><br>
+
+I know you miss ur king but it's all good pookita because what matters now is the air that you're consuming.
+
+<br><br>
+
+Two little molecules whose only wish is to stay in a safe place, surrounded by two beautiful lungs creating the legendary <b>CSO₂ (Chaimaa's Sweet Oxygen).</b>
+
+<br><br>
+
+Had l molecule hadi fach kat khrej l3alam lbachi3 dialna, had jouj dial les molécules dial O₂ makib9awch m5assmine, ki tsal7o ou ki bondiw for the rest of their lives.
+
+<br><br>
+
+For the little peasant (#AnouarTheLoveOfUrLife), once you breathe it...
+
+you're addicted forever.
+
+<br><br>
+
+You become kinder.
+
+Gentler.
+
+Happier.
+
+Especially towards your master...
+
+<b>#MiChaimaaaando ❤️</b>
+
+<br><br>
+
+Then comes the mysterious feeling called...
+
+<b>El Gridiyaroo.</b>
+
+I've been possessed by it since the day I breathed your air.
+
+And honestly...
+
+I never want to recover from it.
+
+<br><br>
+
+I love your smile.
+
+Your laugh.
+
+Your eyes.
+
+Your heart.
+
+Everything about you.
+
+❤️
+
+</p>
+
+</div>
+
+<button onclick="next(3)">Continue ❤️</button>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page" id="page3">
+
+<h1>Choose My Kiss 😘</h1>
+
+<div class="kiss" onclick="choose('💋 A Forgead Kiss')">
+
+💋
+
+<br><br>
+
+A Forgead Kiss
+
+</div>
+
+<div class="kiss" onclick="choose('😘 A 3aynino Kiss')">
+
+😘
+
+<br><br>
+
+A 3aynino Kiss
+
+</div>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="page" id="page4">
+
+<div class="final">
+
+❤️
+
+</div>
+
+<h1>
+
+You're the best thing that has ever happened to me,
+
+<br><br>
+
+Mi Chaimaando ❤️
+
+</h1>
+
+<p>
+
+Forever your king.
+
+</p>
+
+</div>
+
+<script>
+
+// Hearts
+
+const hearts=document.querySelector(".hearts");
+
+for(let i=0;i<60;i++){
+
+let heart=document.createElement("span");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.animationDuration=(5+Math.random()*8)+"s";
+
+heart.style.fontSize=(15+Math.random()*20)+"px";
+
+heart.style.animationDelay=Math.random()*5+"s";
+
+hearts.appendChild(heart);
+
+}
+
+// Pages
+
+function next(id){
+
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
+document.getElementById("page"+id).classList.add("active");
+
+}
+
+// Running No Button
+
+const no=document.getElementById("no");
+
+no.addEventListener("mouseover",()=>{
+
+no.style.left=Math.random()*(window.innerWidth-120)+"px";
+
+no.style.top=Math.random()*(window.innerHeight-80)+"px";
+
+});
+
+// Kiss Choice
+
+function choose(type){
+
+alert("You chose: "+type+" ❤️");
+
+next(4);
+
+}
+
+</script>
+
+</body>
+</html>
